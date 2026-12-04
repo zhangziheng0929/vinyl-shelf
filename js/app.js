@@ -427,7 +427,24 @@
     els.dAlbum.textContent = [track.album, track.year, fmtDuration(track.duration)]
       .filter(function (v) { return !!v; })
       .join(' · ');
-    els.btnPlay.textContent = track.neteaseId ? '在网易云音乐打开' : '在网易云搜索这首歌';
+    var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    var q = encodeURIComponent(track.name + ' ' + track.artist);
+    var webUrl = track.neteaseId
+      ? (CONFIG.neteaseWebSong || 'https://y.music.163.com/m/song?id={id}').replace('{id}', track.neteaseId)
+      : (CONFIG.neteaseWebSearch || 'https://y.music.163.com/m/search?keyword={q}').replace('{q}', q);
+
+    if (track.neteaseId && isMobile) {
+      els.btnPlay.href = (CONFIG.neteaseScheme || 'orpheus://song/{id}/?autoplay=1').replace('{id}', track.neteaseId);
+      els.btnPlay.target = '_self';
+      els.btnPlay.textContent = '在网易云音乐打开';
+    } else {
+      els.btnPlay.href = webUrl;
+      els.btnPlay.target = '_blank';
+      els.btnPlay.textContent = track.neteaseId ? '在网页版打开' : '在网易云搜索这首歌';
+    }
+
+    var webLink = document.getElementById('dWeb');
+    if (webLink) webLink.href = webUrl;
 
     els.detail.classList.add('open');
     els.detail.setAttribute('aria-hidden', 'false');
@@ -638,7 +655,6 @@
 
     els.btnClose.addEventListener('click', closeDetail);
     els.detailBackdrop.addEventListener('click', closeDetail);
-    els.btnPlay.addEventListener('click', openTrack);
     els.btnCopy.addEventListener('click', copyTrack);
 
     els.btnImport.addEventListener('click', openSheet);
