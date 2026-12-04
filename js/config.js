@@ -29,10 +29,10 @@ window.VINYL_CONFIG = {
   // 如果代理部署在别处，填完整地址，例如 "https://api.example.com"
   apiBase: "",
 
-  // 唤起 App 的 URL Scheme，一般不用改
-  neteaseScheme: "orpheus://song/{id}",
+  // 唤起 App：网易云 iOS/Android 深链格式，autoplay=1 让它直接开始播放
+  neteaseScheme: "orpheus://song/{id}/?autoplay=1",
 
-  // 没装 App 时的网页兜底
-  neteaseWebSong: "https://music.163.com/song?id={id}",
-  neteaseWebSearch: "https://music.163.com/#/search/m/?s={q}&type=1"
+  // 没装 App 时的网页兜底（手机版页面，自带「打开 App」按钮）
+  neteaseWebSong: "https://y.music.163.com/m/song?id={id}",
+  neteaseWebSearch: "https://y.music.163.com/m/search?keyword={q}"
 };

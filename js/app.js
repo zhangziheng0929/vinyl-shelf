@@ -448,17 +448,14 @@
 
     var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     var q = encodeURIComponent(track.name + ' ' + track.artist);
-    var webSong = (CONFIG.neteaseWebSong || 'https://music.163.com/song?id={id}').replace('{id}', track.neteaseId || '');
-    var webSearch = (CONFIG.neteaseWebSearch || 'https://music.163.com/#/search/m/?s={q}&type=1').replace('{q}', q);
+    var webSong = (CONFIG.neteaseWebSong || 'https://y.music.163.com/m/song?id={id}').replace('{id}', track.neteaseId || '');
+    var webSearch = (CONFIG.neteaseWebSearch || 'https://y.music.163.com/m/search?keyword={q}').replace('{q}', q);
 
     if (track.neteaseId && isMobile) {
-      var scheme = (CONFIG.neteaseScheme || 'orpheus://song/{id}').replace('{id}', track.neteaseId);
-      var t0 = Date.now();
+      var scheme = (CONFIG.neteaseScheme || 'orpheus://song/{id}/?autoplay=1').replace('{id}', track.neteaseId);
       var timer = setTimeout(function () {
-        if (Date.now() - t0 < 2400 && !document.hidden) {
-          window.location.href = webSong;
-        }
-      }, 1300);
+        if (!document.hidden) window.location.href = webSong;
+      }, 2600);
 
       var onHide = function () {
         if (document.hidden) clearTimeout(timer);
