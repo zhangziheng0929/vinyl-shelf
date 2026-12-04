@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#070708">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>唱片架 · Vinyl Shelf</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand">VINYL<span class="brand-mark">SHELF</span></div>
+      <button class="pill" id="btnImport" type="button">导入歌单</button>
+    </div>
+    <h1 class="pl-name" id="plName">我喜欢的音乐</h1>
+    <p class="pl-meta" id="plMeta">演示歌单 · 10 首</p>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="world" id="world"></div>
+  </main>
+
+  <footer class="hud">
+    <div class="hint"><span class="hint-dot"></span>上滑翻动 · 轻点选中</div>
+    <div class="counter" id="counter"><b>01</b><i>/</i><span>10</span></div>
+  </footer>
+</div>
+
+<div class="detail" id="detail" aria-hidden="true">
+  <div class="detail-backdrop" id="detailBackdrop"></div>
+  <div class="detail-body">
+    <button class="close" id="btnClose" type="button" aria-label="关闭">&#10005;</button>
+    <div class="cover-stack">
+      <div class="disc-wrap"><div class="disc"><span class="disc-label"></span></div></div>
+      <img class="d-cover" id="dCover" alt="">
+    </div>
+    <div class="d-info">
+      <div class="d-kicker" id="dKicker">TRACK 01</div>
+      <h2 class="d-title" id="dTitle"></h2>
+      <p class="d-artist" id="dArtist"></p>
+      <p class="d-album" id="dAlbum"></p>
+    </div>
+    <div class="d-actions">
+      <button class="btn primary" id="btnPlay" type="button">在网易云音乐打开</button>
+      <button class="btn ghost" id="btnCopy" type="button">复制歌名</button>
+    </div>
+    <p class="d-note">网页无法直接播放音频，跳转后在 App 内点播放</p>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-handle"></div>
+    <h2 class="sheet-title" id="sheetTitle">导入歌单</h2>
+    <p class="sheet-desc">粘贴网易云歌单分享链接，或每行一首「歌名 - 歌手」。</p>
+    <textarea id="importText" class="sheet-input" spellcheck="false" placeholder="https://music.163.com/playlist?id=123456&#10;&#10;或&#10;&#10;Blinding Lights - The Weeknd&#10;晴天 - 周杰伦"></textarea>
+    <div class="sheet-msg" id="sheetMsg"></div>
+    <div class="sheet-actions">
+      <button class="btn ghost" id="btnCancel" type="button">取消</button>
+      <button class="btn primary" id="btnDoImport" type="button">导入</button>
+    </div>
+    <p class="sheet-note">链接导入需要后端代理（跨域 + 登录态）。未配置时请用文本格式，效果完全一样。</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:24px;color:#eee">这个页面需要开启 JavaScript。</p></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/covers.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
