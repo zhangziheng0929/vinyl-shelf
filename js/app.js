@@ -188,7 +188,11 @@
     S.selected = -1;
     S.vel = 0;
 
-    if (opts.save) addToLibrary(playlist);
+    if (opts.save) {
+      addToLibrary(playlist);
+      // 导入成功后清空输入框，下一次导入从空白开始
+      els.importText.value = '';
+    }
 
     buildCards();
     updateHeader();
