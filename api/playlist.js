@@ -79,7 +79,50 @@ function normalizeTrack(t) {
   };
 }
 
-module.exports = async function handler(req, res) {
+async function fetchPlaylistData(id) {
+  const data = await getJson(MUSIC_BASE + '/api/playlist/detail?id=' + id);
+  const pl = data.result || data.playlist;
+
+  if (!pl) throw new Error('NOT_FOUND');
+
+  // 歌单详情接口通常只返回前 10 首，完整曲目要按 trackIds 再批量查一次
+  let rawTracks = pl.tracks || [];
+  const ids = (pl.trackIds || [])
+    .map((t) => t.id)
+    .filter(Boolean)
+    .slice(0, 200);
+
+  if (ids.length > rawTracks.length) {
+    try {
+      const detail = await getJson(
+        MUSIC_BASE + '/api/song/detail?ids=' + encodeURIComponent(JSON.stringify(ids))
+      );
+      const songs = (detail && detail.songs) || [];
+      if (songs.length) {
+        const byId = new Map(songs.map((s) => [s.id, s]));
+        // 按歌单原顺序还原
+        const ordered = ids.map((sid) => byId.get(sid)).filter(Boolean);
+        if (ordered.length > rawTracks.length) rawTracks = ordered;
+      }
+    } catch (err) {
+      // 完整曲目拿不到时退回接口自带的 tracks
+    }
+  }
+
+  const tracks = rawTracks
+    .map(normalizeTrack)
+    .filter((t) => t.id)
+    .slice(0, 200);
+
+  return {
+    name: pl.name || '网易云歌单',
+    cover: pl.coverImgUrl || '',
+    count: pl.trackCount || tracks.length,
+    tracks
+  };
+}
+
+const handler = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
@@ -101,29 +144,19 @@ module.exports = async function handler(req, res) {
       return;
     }
 
-    const data = await getJson(MUSIC_BASE + '/api/playlist/detail?id=' + id);
-    const pl = data.result || data.playlist;
-
-    if (!pl) {
+    const payload = await fetchPlaylistData(id);
+    res.status(200).json(payload);
+  } catch (err) {
+    if (err && err.message === 'NOT_FOUND') {
       res.status(404).json({ error: 'playlist not found' });
       return;
     }
-
-    const tracks = (pl.tracks || [])
-      .map(normalizeTrack)
-      .filter((t) => t.id)
-      .slice(0, 200);
-
-    res.status(200).json({
-      name: pl.name || '网易云歌单',
-      cover: pl.coverImgUrl || '',
-      count: pl.trackCount || tracks.length,
-      tracks
-    });
-  } catch (err) {
     res.status(502).json({
       error: 'upstream failed',
       detail: String((err && err.message) || err)
     });
   }
 };
+
+module.exports = handler;
+module.exports.fetchPlaylistData = fetchPlaylistData;
