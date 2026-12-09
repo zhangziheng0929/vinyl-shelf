@@ -159,6 +159,18 @@
 
       face.appendChild(img);
       face.appendChild(sheen);
+
+      // 真实专辑封面加歌名；程序生成的封面本身已带标题，不重复
+      if (/^https?:/i.test(track.cover || '')) {
+        var cap = document.createElement('div');
+        cap.className = 'card-caption';
+        var capTitle = document.createElement('span');
+        capTitle.className = 't';
+        capTitle.textContent = track.name;
+        cap.appendChild(capTitle);
+        face.appendChild(cap);
+      }
+
       el.appendChild(face);
       els.world.appendChild(el);
       S.cards.push(el);
