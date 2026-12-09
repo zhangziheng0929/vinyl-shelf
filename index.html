@@ -20,9 +20,12 @@
   <header class="topbar">
     <div class="brand-row">
       <div class="brand">VINYL<span class="brand-mark">SHELF</span></div>
-      <button class="pill" id="btnImport" type="button">导入歌单</button>
+      <button class="pill" id="btnImport" type="button">导入</button>
     </div>
-    <h1 class="pl-name" id="plName">我喜欢的音乐</h1>
+    <h1 class="pl-name" id="plName" role="button" tabindex="0" aria-label="我的歌单，点击切换">
+      <span class="pl-name-text" id="plNameText">我喜欢的音乐</span>
+      <span class="chev" aria-hidden="true">&#9662;</span>
+    </h1>
     <p class="pl-meta" id="plMeta">演示歌单 · 10 首</p>
   </header>
 
@@ -63,15 +66,29 @@
   <div class="sheet-backdrop" id="sheetBackdrop"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-handle"></div>
-    <h2 class="sheet-title" id="sheetTitle">导入歌单</h2>
-    <p class="sheet-desc">粘贴网易云歌单分享链接，或每行一首「歌名 - 歌手」。</p>
-    <textarea id="importText" class="sheet-input" spellcheck="false" placeholder="https://music.163.com/playlist?id=123456&#10;&#10;或&#10;&#10;Blinding Lights - The Weeknd&#10;晴天 - 周杰伦"></textarea>
+    <h2 class="sheet-title" id="sheetTitle">导入歌单 / 专辑</h2>
+    <p class="sheet-desc">粘贴网易云歌单或专辑的分享链接，或每行一首「歌名 - 歌手」。</p>
+    <textarea id="importText" class="sheet-input" spellcheck="false" placeholder="https://music.163.com/playlist?id=123456&#10;https://music.163.com/album?id=123456&#10;&#10;或&#10;&#10;Blinding Lights - The Weeknd&#10;晴天 - 周杰伦"></textarea>
     <div class="sheet-msg" id="sheetMsg"></div>
     <div class="sheet-actions">
       <button class="btn ghost" id="btnCancel" type="button">取消</button>
       <button class="btn primary" id="btnDoImport" type="button">导入</button>
     </div>
     <p class="sheet-note">链接导入需要后端代理（跨域 + 登录态）。未配置时请用文本格式，效果完全一样。</p>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="plWrap" aria-hidden="true">
+  <div class="sheet-backdrop" id="plBackdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="plTitle">
+    <div class="sheet-handle"></div>
+    <h2 class="sheet-title" id="plTitle">我的歌单</h2>
+    <div class="pl-list" id="plList"></div>
+    <div class="sheet-actions">
+      <button class="btn ghost" id="plClose" type="button">关闭</button>
+      <button class="btn primary" id="plImport" type="button">＋ 导入新歌单</button>
+    </div>
+    <p class="sheet-note">歌单保存在本浏览器中，清除浏览器数据后会丢失；点行尾 ✕ 删除。</p>
   </div>
 </div>
 
