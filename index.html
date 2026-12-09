@@ -78,18 +78,18 @@
   </div>
 </div>
 
-<div class="sheet-wrap" id="plWrap" aria-hidden="true">
-  <div class="sheet-backdrop" id="plBackdrop"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="plTitle">
-    <div class="sheet-handle"></div>
-    <h2 class="sheet-title" id="plTitle">我的歌单</h2>
+<div class="pl-drawer-wrap" id="plWrap" aria-hidden="true">
+  <div class="pl-drawer-backdrop" id="plBackdrop"></div>
+  <aside class="pl-drawer" role="dialog" aria-modal="true" aria-labelledby="plTitle">
+    <div class="pl-drawer-head">
+      <h2 id="plTitle">我的歌单</h2>
+      <button class="pl-drawer-close" id="plClose" type="button" aria-label="关闭">&#10005;</button>
+    </div>
     <div class="pl-list" id="plList"></div>
-    <div class="sheet-actions">
-      <button class="btn ghost" id="plClose" type="button">关闭</button>
+    <div class="pl-drawer-foot">
       <button class="btn primary" id="plImport" type="button">＋ 导入新歌单</button>
     </div>
-    <p class="sheet-note">歌单保存在本浏览器中，清除浏览器数据后会丢失；点行尾 ✕ 删除。</p>
-  </div>
+  </aside>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
