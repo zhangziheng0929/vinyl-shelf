@@ -80,8 +80,9 @@ function normalizeTrack(t) {
 }
 
 async function fetchPlaylistData(id) {
-  const data = await getJson(MUSIC_BASE + '/api/playlist/detail?id=' + id);
-  const pl = data.result || data.playlist;
+  // v6 接口会返回完整 trackIds（即使 tracks 只有前 10 首）
+  const data = await getJson(MUSIC_BASE + '/api/v6/playlist/detail?id=' + id);
+  const pl = data.playlist || data.result;
 
   if (!pl) throw new Error('NOT_FOUND');
 
@@ -105,7 +106,16 @@ async function fetchPlaylistData(id) {
         if (ordered.length > rawTracks.length) rawTracks = ordered;
       }
     } catch (err) {
-      // 完整曲目拿不到时退回接口自带的 tracks
+      // 批量查询被限流时，退回旧接口再试一次（部分歌单旧接口会返回全量）
+      try {
+        const legacy = await getJson(MUSIC_BASE + '/api/playlist/detail?id=' + id);
+        const lpl = legacy.result || legacy.playlist;
+        if (lpl && Array.isArray(lpl.tracks) && lpl.tracks.length > rawTracks.length) {
+          rawTracks = lpl.tracks;
+        }
+      } catch (err2) {
+        // 两个都失败就保留 v6 返回的前 10 首
+      }
     }
   }
 
